@@ -1,0 +1,215 @@
+\newpage
+\section{Fundamentação Teórica}
+
+Esta seção apresenta os conceitos fundamentais relacionados à modelagem e implementação de bancos de dados geográficos, com ênfase no modelo OMT-G e nas restrições de integridade espacial.
+
+\subsection{Modelagem de Bancos de Dados Geográficos}
+
+A modelagem de bancos de dados geográficos difere substancialmente da modelagem de bancos de dados convencionais devido à natureza complexa dos dados espaciais. Segundo \textcite{rigaux2002spatial}, os dados geográficos possuem características únicas que precisam ser adequadamente representadas: geometria (forma e localização dos objetos), topologia (relações espaciais entre objetos), e semântica (significado dos objetos no contexto da aplicação).
+
+Os modelos conceituais para dados geográficos evoluíram a partir de modelos de dados tradicionais, incorporando primitivas específicas para representar fenômenos espaciais. \textcite{shekhar2003spatial} argumentam que a modelagem conceitual é fundamental para o desenvolvimento de aplicações geográficas, pois permite abstrair a complexidade dos detalhes de implementação e focar nas necessidades da aplicação.
+
+Um aspecto fundamental na modelagem de dados geográficos é a distinção entre objetos e campos (\textit{fields}). Objetos geográficos são entidades discretas com fronteiras bem definidas (como edifícios, rios e estradas), enquanto campos representam fenômenos contínuos no espaço (como temperatura, altitude e pressão atmosférica). Esta dualidade conceitual precisa ser adequadamente capturada pelos modelos de dados geográficos \cite{rigaux2002spatial}.
+
+Os relacionamentos espaciais entre objetos geográficos também requerem tratamento especial na modelagem. Diferentemente de relacionamentos convencionais em bancos de dados, os relacionamentos espaciais podem ser topológicos (adjacência, contenção, sobreposição), métricos (distância) ou direcionais (norte de, sul de). A modelagem precisa contemplar esses diferentes tipos de relacionamentos de forma explícita.
+
+% PLACEHOLDER PARA FIGURA: Diferença entre dados convencionais e dados geográficos
+% \begin{figure}[H]
+%     \centering
+%     \caption{Comparação entre modelagem de dados convencionais e dados geográficos}
+%     \includegraphics[width=0.9\linewidth]{images/modelagem-comparacao.png}\\
+%     \fonteimagem{Fonte: autor}
+%     \label{fig:modelagem-comparacao}
+% \end{figure}
+
+\textcite{parent1997spatiotemporal} destacam a importância de considerar não apenas a dimensão espacial, mas também a dimensão temporal na modelagem de dados geográficos. Muitas aplicações precisam rastrear mudanças nos objetos geográficos ao longo do tempo, como alterações em limites administrativos, crescimento urbano ou mudanças de uso do solo. A modelagem espaço-temporal adiciona uma camada adicional de complexidade ao modelo conceitual.
+
+Os padrões internacionais desempenham papel importante na modelagem de dados geográficos. O \textit{Open Geospatial Consortium} (OGC) estabeleceu especificações para representação de geometrias espaciais e operações sobre elas \cite{ogcsfa}. A norma ISO 19107 \cite{iso19107} define um esquema espacial abrangente que serve de base para implementações em diversos SGBDs espaciais.
+
+\subsection{O Modelo OMT-G}
+
+O modelo OMT-G (\textit{Object Modeling Technique for Geographic applications}) foi proposto por \textcite{borges2001omtg} como uma extensão da técnica OMT (\textit{Object Modeling Technique}) especificamente projetada para modelagem conceitual de aplicações geográficas. O modelo foi desenvolvido para suprir lacunas dos modelos de dados convencionais na representação de características específicas de dados geográficos.
+
+\subsubsection{Primitivas de Modelagem}
+
+O OMT-G introduz um conjunto de primitivas de modelagem que permitem representar diferentes tipos de objetos geográficos. As classes no OMT-G são categorizadas em:
+
+\begin{itemize}
+    \item \textbf{Classes Geo-Objeto (\textit{Geo-Object})}: Representam fenômenos geográficos com fronteiras bem definidas e identidade própria. São subdivididas de acordo com sua representação geométrica:
+    \begin{itemize}
+        \item \textit{Ponto}: Objetos representados por geometria pontual (ex: poços, cidades)
+        \item \textit{Linha}: Objetos representados por geometria linear (ex: rios, rodovias)
+        \item \textit{Polígono}: Objetos representados por geometria poligonal (ex: municípios, lotes)
+    \end{itemize}
+    
+    \item \textbf{Classes Geo-Campo (\textit{Geo-Field})}: Representam fenômenos contínuos no espaço, como altitude, temperatura ou densidade populacional. São subdivididas em:
+    \begin{itemize}
+        \item \textit{Amostras}: Pontos de amostragem de um campo contínuo
+        \item \textit{Subdivisão Planar}: Particionamento exaustivo do espaço em células
+        \item \textit{TIN} (\textit{Triangulated Irregular Network}): Representação por malha triangular
+        \item \textit{Isoline}: Linhas de mesmo valor
+    \end{itemize}
+    
+    \item \textbf{Classes Convencionais}: Classes sem representação geométrica, usadas para armazenar dados alfanuméricos relacionados aos objetos geográficos.
+\end{itemize}
+
+% PLACEHOLDER PARA FIGURA: Primitivas do OMT-G
+% \begin{figure}[H]
+%     \centering
+%     \caption{Primitivas de modelagem do OMT-G e suas representações gráficas}
+%     \includegraphics[width=0.85\linewidth]{images/omtg-primitivas.png}\\
+%     \fonteimagem{Fonte: adaptado de \textcite{borges2001omtg}}
+%     \label{fig:omtg-primitivas}
+% \end{figure}
+
+\subsubsection{Relacionamentos Espaciais}
+
+Um dos principais diferenciais do OMT-G é o suporte explícito a relacionamentos espaciais. O modelo define relacionamentos topológicos baseados no modelo de 9-interseções de Egenhofer \cite{egenhofer1989spatial}, incluindo:
+
+\begin{itemize}
+    \item \textbf{Disjunção}: Os objetos não compartilham nenhum ponto
+    \item \textbf{Adjacência} (\textit{Meet}): Os objetos compartilham fronteiras mas não interiores
+    \item \textbf{Sobreposição} (\textit{Overlap}): Os objetos compartilham parte de seus interiores
+    \item \textbf{Contenção} (\textit{Contains/Inside}): Um objeto está completamente contido em outro
+    \item \textbf{Cobertura} (\textit{Covers/CoveredBy}): Similar à contenção, mas permitindo contato de fronteiras
+    \item \textbf{Igualdade} (\textit{Equal}): Os objetos ocupam o mesmo espaço
+\end{itemize}
+
+Além dos relacionamentos topológicos, o OMT-G suporta relacionamentos de rede (\textit{network}), fundamentais para modelar redes de transporte, redes de utilidades (água, esgoto, energia) e outras estruturas em grafo. Os relacionamentos de rede permitem expressar conectividade e fluxo entre objetos geográficos.
+
+\subsubsection{Restrições de Integridade}
+
+O OMT-G permite especificar restrições de integridade espacial diretamente no modelo conceitual. Essas restrições incluem:
+
+\begin{itemize}
+    \item \textbf{Cardinalidade}: Restrições sobre o número de instâncias em relacionamentos espaciais
+    \item \textbf{Particionamento}: Restrição de que um conjunto de objetos deve particionar completamente uma área sem lacunas ou sobreposições
+    \item \textbf{Cobertura Total}: Restrição de que objetos de uma classe devem cobrir completamente objetos de outra classe
+    \item \textbf{Exclusão Mútua}: Restrição de que objetos de diferentes classes não podem se sobrepor
+\end{itemize}
+
+\subsubsection{Vantagens e Aplicabilidade}
+
+O modelo OMT-G tem sido amplamente utilizado em projetos acadêmicos e aplicações práticas devido a suas características distintivas. \textcite{borges2001omtg} destacam que o modelo fornece notação gráfica intuitiva para usuários de domínio geográfico, captura semântica espacial de forma explícita no modelo conceitual, facilita a comunicação entre especialistas de domínio e desenvolvedores, permite especificação precisa de restrições de integridade espacial, e suporta mapeamento direto para modelos físicos de SGBDs espaciais.
+
+\textcite{Hora2010GeneratingXML} exploraram a geração de esquemas XML/GML a partir de modelos OMT-G, demonstrando a versatilidade do modelo como base para diversos formatos de saída. Este trabalho evidencia a importância de ferramentas automatizadas que transformem modelos conceituais em esquemas implementáveis.
+
+\subsubsection{Ferramenta OMT-G Designer}
+
+O OMT-G Designer é uma ferramenta gráfica desenvolvida para apoiar a modelagem conceitual de bancos de dados geográficos utilizando a notação OMT-G. A ferramenta fornece uma interface intuitiva para criação de diagramas OMT-G e geração automática de esquemas de banco de dados para SGBDs espaciais.
+
+\begin{figure}[H]
+    \centering
+    \caption{Interface gráfica da ferramenta OMT-G Designer}
+    \includegraphics[width=0.9\linewidth]{images/omtg-designer-screenshot.png}\\
+    \fonteimagem{Fonte: captura de tela da ferramenta OMT-G Designer}
+    \label{fig:omtg-designer-interface}
+\end{figure}
+
+A ferramenta permite aos modeladores criar classes geográficas, definir atributos e relacionamentos espaciais, e especificar restrições de integridade diretamente no modelo conceitual. A partir do modelo criado, o OMT-G Designer é capaz de gerar scripts SQL para criação do esquema físico em diferentes SGBDs espaciais.
+
+\subsection{Restrições de Integridade Espacial}
+
+Restrições de integridade são fundamentais em bancos de dados para garantir a consistência e qualidade dos dados armazenados. Em bancos de dados espaciais, além das restrições convencionais (chave primária, chave estrangeira, domínio), existem restrições específicas relacionadas às características geométricas e topológicas dos objetos \cite{cockcroft1997integration}.
+
+\subsubsection{Classificação de Restrições Espaciais}
+
+\textcite{cockcroft1997integration} propõem uma taxonomia abrangente de restrições de integridade espacial, classificando-as em diversas categorias:
+
+\paragraph{Restrições Geométricas} dizem respeito à validade das geometrias individuais:
+
+\begin{itemize}
+    \item \textbf{Simplicidade}: Geometrias não devem ter auto-interseções (por exemplo, um polígono não pode se cruzar consigo mesmo)
+    \item \textbf{Validade de Polígonos}: Polígonos devem ter fronteiras fechadas e orientação consistente
+    \item \textbf{Tipo de Geometria}: Atributos geométricos devem respeitar o tipo declarado (ponto, linha, polígono)
+    \item \textbf{Dimensionalidade}: Restrições sobre as dimensões das geometrias (2D, 3D)
+\end{itemize}
+
+\paragraph{Restrições Topológicas} envolvem relacionamentos espaciais entre objetos:
+
+\begin{itemize}
+    \item \textbf{Disjunção}: Objetos de certas classes não podem se intersectar
+    \item \textbf{Contenção}: Objetos de uma classe devem estar contidos em objetos de outra
+    \item \textbf{Adjacência}: Objetos devem ser adjacentes sem sobreposição
+    \item \textbf{Cobertura}: Um conjunto de objetos deve cobrir completamente outro
+\end{itemize}
+
+\paragraph{Restrições Métricas} especificam limites em medidas espaciais:
+
+\begin{itemize}
+    \item \textbf{Área}: Limites mínimos/máximos para áreas de polígonos
+    \item \textbf{Comprimento}: Restrições sobre comprimento de linhas
+    \item \textbf{Distância}: Distância mínima/máxima entre objetos
+    \item \textbf{Buffer}: Zonas de proteção ao redor de objetos
+\end{itemize}
+
+\subsubsection{Regras de Integridade do Modelo OMT-G}
+
+O modelo OMT-G define um conjunto específico de regras de integridade espacial que devem ser respeitadas pelas implementações. A Tabela \ref{tab:regras-integridade} apresenta as principais regras de integridade espacial do modelo OMT-G e suas descrições.
+
+\begin{table}[h!]
+\centering
+\caption{Regras de Integridade Espacial do Modelo OMT-G}
+\label{tab:regras-integridade}
+\begin{tabular}{|c|l|p{7cm}|}
+\hline
+\textbf{Regra} & \textbf{Nome} & \textbf{Descrição} \\ \hline
+R1  & Planar Enforcement Rule & O geo-campo deve estar definido em uma superfície contínua sem buracos. \\ \hline
+R2  & Isoline Rule & Isolinhas não podem se cruzar, exceto em casos específicos. \\ \hline
+R3  & Tesselation Rule & A tesselação deve particionar o espaço sem sobreposição ou lacunas. \\ \hline
+R4  & Planar Subdivision Rule & Subdivisões planares devem cobrir o espaço sem interseções inconsistentes. \\ \hline
+R5  & TIN Rule & Triângulos da rede irregular não devem se sobrepor. \\ \hline
+R6  & Line Rule & Linhas devem ser simples, sem auto-interseções. \\ \hline
+R7  & Simple Polygon Rule & Polígonos devem ser simples e fechados. \\ \hline
+R8  & Polygonal Region Rule & Regiões poligonais não devem se sobrepor internamente. \\ \hline
+R9  & Arc-Node Network Rule & Arcos devem conectar-se corretamente a nós. \\ \hline
+R10 & Arc-Arc Network Rule & Regras de conectividade entre arcos em redes direcionais. \\ \hline
+R11 & Spatial Aggregation Rule & Partes devem estar contidas no todo, sem sobreposição. \\ \hline
+\end{tabular}
+\end{table}
+
+Essas regras são fundamentais para garantir a consistência e qualidade dos dados geográficos armazenados, e sua implementação em SGBDs espaciais pode ser realizada através de diferentes mecanismos, como restrições CHECK, triggers e funções de validação.
+
+\subsubsection{Relacionamentos Topológicos e o Modelo de 9-Interseções}
+
+O modelo de 9-interseções, desenvolvido por \textcite{egenhofer1989spatial}, fornece uma base formal para especificar relacionamentos topológicos entre objetos geográficos. O modelo considera as interseções entre interior, fronteira e exterior de duas geometrias, gerando uma matriz 3x3 que caracteriza o relacionamento topológico.
+
+A partir do modelo de 9-interseções, podem ser derivados oito relacionamentos topológicos fundamentais entre regiões: \textit{disjoint}, \textit{meet}, \textit{overlap}, \textit{equal}, \textit{inside}, \textit{contains}, \textit{covers} e \textit{coveredBy}. Estes relacionamentos formam a base para implementação de restrições topológicas em SGBDs espaciais.
+
+\textcite{clementini1993topological} propuseram um refinamento do modelo de 9-interseções focado em relacionamentos mais adequados para interação com usuários finais. Este trabalho influenciou a especificação do OGC para operações espaciais e é amplamente implementado em SGBDs espaciais modernos.
+
+\subsubsection{A Extensão AST-PostGIS}
+
+\textcite{lizardo2017astpostgis} desenvolveram a extensão AST-PostGIS (\textit{Advanced Spatial Types for PostGIS}) para suportar tipos de dados espaciais avançados e restrições de integridade específicas do modelo OMT-G. A extensão adiciona ao PostGIS tipos de dados especializados para geometrias de rede, tipos para subdivisão planar e TIN, mecanismos de validação automática de restrições topológicas, e procedimentos armazenados para verificação de consistência de modelos OMT-G.
+
+A AST-PostGIS representa uma camada adicional sobre o PostGIS que facilita o mapeamento direto de modelos OMT-G para o esquema físico do PostgreSQL. No entanto, por ser uma extensão não oficial e requerer compilação a partir do código-fonte, sua adoção enfrenta desafios em ambientes de produção e acadêmicos.
+
+Uma questão importante no contexto deste trabalho é investigar se as funcionalidades da AST-PostGIS podem ser replicadas utilizando apenas recursos nativos do PostGIS, como tipos geometry com subtipos específicos, restrições CHECK, triggers e índices espaciais. Esta análise é fundamental para avaliar a viabilidade de eliminar a dependência da extensão AST-PostGIS no OMT-G Designer.
+
+\subsubsection{Mapeamento de Tipos Espaciais Avançados}
+
+A extensão AST-PostGIS define tipos de dados espaciais avançados que correspondem às primitivas do modelo OMT-G. A Tabela \ref{tab:ast-postgis-tipos} apresenta o mapeamento entre os tipos espaciais avançados da AST-PostGIS, as classes OMT-G correspondentes e os tipos primitivos do PostGIS que podem ser utilizados como alternativa.
+
+\begin{table}[h!]
+\centering
+\caption{Tipos Espaciais Avançados (AST-PostGIS) e Equivalentes Nativos}
+\label{tab:ast-postgis-tipos}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Tipo Espacial Avançado} & \textbf{Classe OMT-G} & \textbf{Tipo Primitivo PostGIS} \\ \hline
+ast\_point            & Point                      & geometry(point) \\ \hline
+ast\_line             & Line                       & geometry(linestring) \\ \hline
+ast\_polygon          & Polygon                    & geometry(multipolygon) \\ \hline
+ast\_node             & Node                       & geometry(point) \\ \hline
+ast\_isoline          & Isoline                    & geometry(linestring) \\ \hline
+ast\_planarsubdivision & Planar Subdivision        & geometry(polygon) \\ \hline
+ast\_tin              & Triangular Irregular Network & geometry(polygon) \\ \hline
+ast\_tesselation      & Tesselation                & raster \\ \hline
+ast\_sample           & Sample                     & geometry(point) \\ \hline
+ast\_uniline          & Unidirectional Line        & geometry(linestring) \\ \hline
+ast\_biline           & Bidirectional Line         & geometry(linestring) \\ \hline
+\end{tabular}
+\end{table}
+
+A análise desta tabela revela que todos os tipos espaciais avançados da AST-PostGIS podem ser implementados utilizando tipos nativos do PostGIS. A principal diferença está nas validações e restrições adicionais que a AST-PostGIS implementa sobre esses tipos base. Essas validações podem ser replicadas através de restrições CHECK, triggers e funções de validação personalizadas no PostgreSQL.
+

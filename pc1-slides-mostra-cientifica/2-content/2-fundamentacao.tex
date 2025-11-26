@@ -1,0 +1,74 @@
+\section{Fundamentação Teórica}
+
+\begin{frame}{O Modelo OMT-G}
+\textbf{OMT-G} (\textit{Object Modeling Technique for Geographic applications}) \cite{borges2001omtg}
+\vspace{0.5em}
+
+Extensão da técnica OMT para modelagem conceitual de aplicações geográficas
+
+\vspace{0.5em}
+\textbf{Primitivas de modelagem:}
+\begin{itemize}
+    \item \textbf{Classes Geo-Objeto:} Fenômenos com fronteiras definidas: ponto, linha, polígono
+    \item \textbf{Classes Geo-Campo:} Fenômenos contínuos no espaço: amostras, subdivisão planar, TIN, isolinhas
+    \item \textbf{Classes Convencionais:} Dados alfanuméricos
+\end{itemize}
+
+\textbf{Relacionamentos Espaciais Explícitos:} Baseados no modelo de 9-interseções: disjunção, adjacência, sobreposição, contenção, cobertura, igualdade
+
+\end{frame}
+
+\begin{frame}{Restrições de Integridade do OMT-G}
+As \textbf{Restrições de Integridade Geo-Field} (R1-R5) garantem a representação contínua de fenômenos espaciais.
+
+\vspace{0.5em}
+
+As \textbf{Restrições de Geo-Objects} (R6-R8) asseguram a consistência geométrica de linhas e polígonos, evitando sobreposições e interseções indevidas.
+
+\vspace{0.5em}
+
+As \textbf{Restrições de Conectividade de Rede} (R9-R10) definem a coerência topológica entre arcos e nós.
+
+\vspace{0.5em}
+
+A \textbf{Restrição de Agregação Espacial} (R11) estabelece as condições para composição hierárquica de geo-objetos em estruturas "todo-parte".
+
+\vspace{0.5em}
+
+As \textbf{Restrições de Relacionamento Espacial} definem relações topológicas e métricas entre objetos: Touch, In, Disjoint, Contain e Near.
+\end{frame}
+
+\begin{frame}{A Extensão AST-PostGIS}
+\textbf{AST-PostGIS} (\textit{Advanced Spatial Types for PostGIS}) \cite{lizardo2017astpostgis}
+\vspace{0.5em}
+
+A extensão AST-PostGIS fornece tipos de dados especializados para entidades espaciais e geometrias, além de mecanismos automáticos de validação topológica e procedimentos para garantir a consistência de modelos OMT-G.
+
+\vspace{0.5em}
+
+Entretanto, por ser uma extensão não oficial (não integrada ao PostGIS), requer compilação do código-fonte, possui instalação suscetível a falhas e representa uma barreira significativa para adoção em ambientes de produção e acadêmicos.
+\end{frame}
+
+\begin{frame}{OMT-G Designer}
+\begin{figure}
+    \centering
+    \includegraphics[height=0.7\textheight]{images/omtg-designer-screenshot.png}
+    \caption{Interface da ferramenta OMT-G Designer mostrando exemplo de modelagem}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Bancos de Dados Geográficos}
+\textbf{SGBDs Espaciais Relevantes:}
+\vspace{0.5em}
+
+O \textbf{PostgreSQL/PostGIS} \cite{postgisdocs,obe2021postgis} é uma solução de código aberto com conformidade aos padrões OGC/ISO, oferecendo tipos geometry/geography, centenas de funções espaciais e índices especializados (GiST, SP-GiST, BRIN).
+
+\vspace{0.5em}
+
+O \textbf{Oracle Spatial} \cite{oraclespatial} é uma solução comercial madura que utiliza o tipo SDO\_GEOMETRY, com operadores otimizados e capacidades avançadas de análise de redes.
+
+\vspace{0.5em}
+
+O \textbf{MySQL} \cite{mysqldocs} oferece funções espaciais básicas compatíveis com OGC, sendo adequado para implementação de um subconjunto de modelos OMT-G.
+\end{frame}
+

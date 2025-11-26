@@ -1,0 +1,10 @@
+\setstretch{1.5}
+\section{Formulação do problema}
+
+O OMT-G Designer é uma aplicação web para modelagem de bancos de dados geográficos baseada no modelo conceitual OMT-G \cite{borges2001omtg,lizardo2014omtgdesigner}. A ferramenta oferece verificações de consistência do esquema e gera mapeamentos para os esquemas físicos de PostgreSQL/PostGIS e Oracle Spatial. Entretanto, a exportação para PostgreSQL depende da instalação das extensões PostGIS e AST-PostGIS, sendo esta última distribuída exclusivamente via repositório e com instalação suscetível a falhas em ambientes acadêmicos heterogêneos \cite{lizardo2017astpostgis}. Além disso, o OMT-G Designer foi desenvolvido em Java em versões descontinuadas (2015--2017), sem manutenção ativa, caracterizando-se como código legado.
+
+Essas condições impõem barreiras significativas de adoção por parte do público-alvo da ferramenta (cartógrafos e geógrafos), que em geral não dispõe de proficiência em desenvolvimento para diagnosticar e contornar problemas de dependências, instalação e compatibilidade. O resultado é uma experiência de uso fragilizada e a redução do potencial de difusão acadêmica do modelo OMT-G.
+
+Coloca-se, portanto, o seguinte problema: como modernizar o OMT-G Designer, migrando-o para uma base tecnológica atual (Python), eliminar a dependência da extensão AST-PostGIS na geração de esquemas para PostgreSQL, e ao mesmo tempo preservar (ou aprimorar) as funcionalidades de verificação de integridade espacial e o desempenho de execução? Complementarmente, busca-se avaliar vantagens e desvantagens dos SGBDs suportados (PostgreSQL/PostGIS e Oracle Spatial) e investigar a viabilidade de suporte adicional ao MySQL, dada sua ampla popularidade.
+
+Hipótese: é possível substituir os tipos avançados e procedimentos de integridade da AST-PostGIS por combinações de tipos nativos do PostGIS (por exemplo, geometry com subtipos), restrições CHECK, índices espaciais e \textit{triggers} que utilizem funções topológicas (e.g., ST\_Relate, ST\_IsSimple, ST\_Contains), mantendo a expressividade necessária ao mapeamento OMT-G e, em certos cenários, reduzindo a sobrecarga de execução.

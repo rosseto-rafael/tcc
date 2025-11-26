@@ -1,0 +1,17 @@
+\section{Objetivos do projeto}
+\subsection{Objetivo geral}
+
+Migrar e modernizar o OMT-G Designer para um ecossistema atual em Python, eliminando a dependência da extensão AST-PostGIS na geração de esquemas para PostgreSQL, preservando ou aprimorando as verificações de integridade espacial, e avaliando desempenho e aderência funcional em diferentes SGBDs.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+    \item Analisar a arquitetura e o código legado do OMT-G Designer, mapeando funcionalidades e artefatos de saída (scripts SQL para PostgreSQL/PostGIS e Oracle Spatial).
+    \item Definir a arquitetura da nova solução em Python, incluindo módulos de mapeamento OMT-G→SQL e de verificação de integridade espacial.
+    \item Substituir os tipos e procedimentos da AST-PostGIS por soluções nativas do PostGIS (tipos geometry, restrições CHECK, índices espaciais, \textit{triggers} com funções topológicas).
+    \item Uniformizar a geração de scripts para Oracle Spatial e PostgreSQL com tipos nativos de cada SGBD, documentando equivalências e limitações.
+    \item Investigar e, se viável, prototipar suporte a MySQL (funções espaciais e tipos geometry) para subset de cenários de OMT-G.
+    \item Planejar e conduzir experimentos de desempenho e corretude comparando: (i) solução com AST-PostGIS; (ii) solução com tipos nativos; (iii) diferentes SGBDs.
+    \item Elaborar documentação de uso e guia de instalação simplificado voltado a usuários não programadores.
+    \item Redigir o relatório de TCC com fundamentação teórica, resultados e discussão.
+\end{itemize}

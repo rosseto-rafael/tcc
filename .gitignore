@@ -1,0 +1,107 @@
+# LaTeX temporary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# LaTeX intermediate files
+*.dvi
+*.xdv
+*-converted-to.*
+
+# Bibliography auxiliary files
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Build tool auxiliary files
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# Build directories
+out/
+build/
+
+# Latexmk
+*.fdb_latexmk
+*.fls
+
+# BibTeX
+*.bib.bak
+*.bib.sav
+
+# Nomenclature
+*.nlo
+*.nls
+*.nlg
+
+# Glossaries
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.lzo
+*.lzs
+*.slg
+*.slo
+*.sls
+
+# Hyperref
+*.brf
+
+# Knitr
+*-concordance.tex
+
+# Beamer
+*.nav
+*.snm
+*.vrb
+
+# Navigation
+*.bcf-SAVE-ERROR
+
+# Texput
+texput.log
+
+# Other temporary files
+*~
+*.backup
+*.tmp
+*.bak
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# PDF files (uncomment if you don't want to track PDFs)
+# *.pdf
+

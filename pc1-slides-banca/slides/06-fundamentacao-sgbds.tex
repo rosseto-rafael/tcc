@@ -1,0 +1,26 @@
+\begin{frame}{SGBDs Espaciais}
+
+\textbf{Sistemas Gerenciadores de Bancos de Dados Espaciais} estendem SGBDs convencionais com capacidade de armazenar e consultar dados geográficos.
+
+\vspace{0.8em}
+
+\textbf{PostgreSQL/PostGIS:}
+\begin{itemize}
+    \item Extensão de código aberto mais popular
+    \item Tipos geometry e geography com subtipos (Point, LineString, Polygon)
+    \item Funções topológicas (ST\_Contains, ST\_Intersects, ST\_Relate)
+    \item Suporte a índices espaciais (GiST, SP-GiST)
+\end{itemize}
+
+\vspace{0.8em}
+
+\textbf{Oracle Spatial e MySQL:}
+\begin{itemize}
+    \item Soluções corporativa (Oracle) e open-source (MySQL)
+    \item Suporte ao padrão OGC Simple Features
+    \item Implementação de tipos e operadores espaciais
+\end{itemize}
+
+\nocite{rigaux2002spatial,shekhar2003spatial,obe2015postgis}
+\end{frame}
+

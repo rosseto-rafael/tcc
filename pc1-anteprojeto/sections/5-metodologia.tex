@@ -1,0 +1,15 @@
+\section{Metodologia e plano de trabalho}
+
+\textbf{Levantamento e análise}: estudo da documentação do OMT-G \cite{borges2001omtg}, dos repositórios \cite{lizardo2014omtgdesigner,lizardo2017astpostgis} e dos artefatos de saída atuais (scripts SQL e verificações). Identificação de requisitos funcionais e não funcionais.
+
+\textbf{Arquitetura e reengenharia}: definição da arquitetura em Python, modularizando: (i) parser/transformador de modelos OMT-G; (ii) geradores SQL por SGBD; (iii) módulo de integridade espacial baseado em funções nativas. Planejamento de testes automatizados.
+
+\textbf{Mapeamento sem AST-PostGIS}: desenho de equivalências de tipos e restrições. Exemplos para PostgreSQL/PostGIS: uso de subtipos geometry (POINT, LINESTRING, POLYGON, MULTI\*), restrições CHECK (\textit{e.g.}, ST\_IsSimple, ST\_GeometryType), índices GiST/SP-GiST, e \textit{triggers} com ST\_Relate/\_Intersects/\_Contains para relacionamentos topológicos.
+
+\textbf{Geração para Oracle Spatial}: revisão das saídas atuais, atualização para tipos nativos e funções SDO\_GEOMETRY/SDO\_RELATE quando aplicável, mantendo paridade semântica.
+
+\textbf{Exploração do MySQL}: avaliação de cobertura do padrão OGC na versão alvo (tipos geometry e funções espaciais) e implementação de um gerador inicial para um subconjunto de OMT-G com documentação de limitações.
+
+\textbf{Avaliação experimental}: definição de cenários de teste (baseados em exemplos do OMT-G Designer e AST-PostGIS), métricas (tempo de execução de inserções/atualizações com restrições, tempo de validações, tamanho de índices) e protocolo de experimentos reproduzíveis (scripts e containers). Análise estatística descritiva e discussão.
+
+\textbf{Documentação e entrega}: elaboração de guia de instalação, manual do usuário e relatório do TCC com resultados, discussão e trabalhos futuros.

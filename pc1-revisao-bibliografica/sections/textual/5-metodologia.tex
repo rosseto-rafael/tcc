@@ -1,0 +1,54 @@
+\newpage
+\section{Metodologia}
+
+Esta seção descreve a metodologia que será empregada no desenvolvimento do projeto de modernização do OMT-G Designer, incluindo a abordagem de desenvolvimento, as fases do projeto e os critérios de avaliação dos resultados.
+
+\subsection{Caracterização da Pesquisa}
+
+Este trabalho configura-se como uma pesquisa aplicada de natureza tecnológica, envolvendo tanto investigação teórica quanto aplicação prática de técnicas de modernização de software. Segundo \textcite{pressman2014software}, projetos de reengenharia devem combinar análise sistemática do sistema existente com aplicação de práticas modernas de desenvolvimento.
+
+O projeto possui características exploratórias (investigação de alternativas para eliminação da dependência AST-PostGIS), experimentais (validação empírica através de testes e comparações de desempenho), construtivas (desenvolvimento de sistema funcional modernizado) e avaliativas (análise crítica dos resultados obtidos).
+
+\subsection{Abordagem de Desenvolvimento}
+
+A modernização seguirá uma abordagem de \textbf{reengenharia incremental}, fundamentada em \textcite{feathers2004working}, permitindo evolução controlada do sistema e reduzindo riscos de grandes reescritas. Os princípios norteadores incluem: preservação das funcionalidades essenciais do sistema original, melhoria incremental com validação contínua, estabelecimento de testes automatizados como rede de segurança, eliminação da dependência AST-PostGIS por recursos nativos do PostGIS, e projeto de arquitetura modular que facilite manutenção futura.
+
+A migração tecnológica de Java para Python será realizada através de: (1) engenharia reversa para extrair requisitos funcionais e lógica de negócio do código existente; (2) redesign arquitetural aplicando princípios modernos de baixo acoplamento e alta coesão; (3) implementação incremental com validação progressiva; e (4) validação funcional comparando comportamento entre sistemas.
+
+\subsection{Fases do Projeto}
+
+O projeto será desenvolvido em seis fases principais:
+
+\textbf{Fase 1 -- Análise e Engenharia Reversa}: Compreensão profunda do sistema existente através de análise do código Java, documentação da arquitetura atual, identificação de funcionalidades essenciais, análise da extensão AST-PostGIS, e extração de casos de teste. Produtos: documentação da arquitetura original, especificação de requisitos funcionais, e catálogo de funcionalidades da AST-PostGIS.
+
+\textbf{Fase 2 -- Projeto da Arquitetura}: Concepção de arquitetura modular e extensível, definindo camadas (apresentação, negócio, persistência), módulos e suas responsabilidades, interfaces entre componentes, mecanismos de extensibilidade para múltiplos SGBDs, e estratégias de geração de SQL espacial. Produtos: diagramas de arquitetura e documentação de decisões arquiteturais.
+
+\textbf{Fase 3 -- Implementação do Núcleo}: Desenvolvimento dos componentes fundamentais, incluindo estruturas de dados para modelos OMT-G, parser/interpretador de modelos, validadores de consistência, módulo de geração de SQL espacial, e mecanismos de validação de restrições usando recursos nativos. Produtos: biblioteca Python com funcionalidades essenciais e suite de testes unitários.
+
+\textbf{Fase 4 -- Eliminação da Dependência AST-PostGIS}: Substituição das funcionalidades da AST-PostGIS por recursos nativos através de mapeamento de tipos de dados, implementação de restrições usando CHECK constraints e triggers, desenvolvimento de funções auxiliares em PL/pgSQL quando necessário, e testes comparativos de funcionalidade e desempenho. Produtos: biblioteca de templates SQL e relatório de testes comparativos.
+
+\textbf{Fase 5 -- Interface e Integração}: Adaptação e reaproveitamento da interface web para criação de modelos OMT-G, implementação de importação/exportação de modelos, integração de módulos de validação e geração de SQL, visualizações de diagramas, e testes de integração e usabilidade. Produtos: sistema OMT-G Designer modernizado funcional e documentação de usuário.
+
+\textbf{Fase 6 -- Avaliação e Documentação}: Testes de aceitação com modelos OMT-G existentes, comparação de funcionalidades entre sistemas, experimentos de desempenho, análise de métricas de qualidade de código, e produção de documentação técnica completa. Produtos: relatório de avaliação comparativa e trabalho de conclusão de curso completo.
+
+\subsection{Tecnologias e Ferramentas}
+
+\textbf{Python 3.10+} será utilizado como linguagem de implementação devido à sintaxe clara, ecossistema rico para bancos de dados espaciais, e grande comunidade. As principais bibliotecas Python incluem: Flask 2.3.3 (framework web), Flask-CORS 4.0.0 (controle de acesso entre origens), defusedxml 0.7.1 (processamento seguro de XML), e xmlschema 2.5.0 (validação de esquemas XML).
+
+\textbf{Sistemas Gerenciadores de Bancos de Dados}: O projeto suportará três SGBDs espaciais: PostgreSQL com extensão PostGIS (principal foco da modernização), Oracle Spatial, e MySQL. A geração de esquemas SQL será adaptada às características específicas de cada SGBD.
+
+\textbf{Infraestrutura e Ferramentas de Desenvolvimento}: Docker será utilizado para containerização e facilitar ambiente de desenvolvimento e testes com diferentes SGBDs. Git será empregado para controle de versão do código-fonte, permitindo rastreamento de mudanças e colaboração.
+
+O desenvolvimento seguirá práticas modernas incluindo testes automatizados, integração contínua, revisão de código, e documentação contínua tanto do código (docstrings) quanto das decisões arquiteturais.
+
+\subsection{Critérios de Avaliação}
+
+O sucesso do projeto será avaliado segundo quatro dimensões principais:
+
+\textbf{Conformidade Funcional}: Cobertura de funcionalidades do sistema original, equivalência de comportamento em casos de teste, e capacidade de validar corretamente modelos OMT-G complexos.
+
+\textbf{Qualidade de Código}: Cobertura de testes automatizados (meta: > 80\%), complexidade ciclomática de funções, índice de manutenibilidade, e aderência a PEP 8 e boas práticas Python.
+
+\textbf{Desempenho}: Comparação de tempo de geração de SQL e validação de restrições entre versões, e análise de consumo de memória e processamento.
+
+\textbf{Usabilidade}: Simplicidade de instalação e número de dependências necessárias, facilidade de uso avaliada por usuários representativos, e qualidade da documentação produzida.

@@ -1,0 +1,58 @@
+\newpage
+\section{Justificativa}
+
+O modelo OMT-G é uma referência consagrada na literatura de bancos de dados geográficos, sendo amplamente adotado em contextos acadêmicos e aplicações práticas \cite{borges2001omtg}. A ferramenta OMT-G Designer \cite{lizardo2014omtgdesigner} desempenhou papel importante ao aproximar o modelo conceitual da implementação física, permitindo que usuários de domínio geográfico (cartógrafos, geógrafos, urbanistas) pudessem criar modelos conceituais e obter automaticamente esquemas SQL executáveis em SGBDs espaciais.
+
+Apesar de suas contribuições, a ferramenta enfrenta desafios significativos que limitam sua adoção e evolução:
+
+\subsection{Obsolescência Tecnológica}
+
+O OMT-G Designer foi desenvolvido utilizando versões da linguagem Java que foram descontinuadas, sem receber atualizações significativas nos últimos anos. Esta situação caracteriza o software como código legado, com implicações diretas:
+
+\begin{itemize}
+    \item Dificuldade de manutenção e evolução do código
+    \item Incompatibilidades com ambientes de execução modernos
+    \item Impossibilidade de aproveitar recursos de versões atuais da linguagem
+    \item Barreira para contribuições de novos desenvolvedores familiarizados apenas com tecnologias atuais
+\end{itemize}
+
+Segundo \textcite{bennett2000software}, sistemas que não evoluem se tornam progressivamente menos úteis, eventualmente sendo abandonados mesmo quando encapsulam conhecimento valioso.
+
+\subsection{Dependência Problemática}
+
+A geração de esquemas para PostgreSQL/PostGIS depende da extensão AST-PostGIS \cite{lizardo2017astpostgis}, que implementa tipos de dados avançados e mecanismos de validação de restrições de integridade espacial. Embora tecnicamente sofisticada, esta dependência cria obstáculos práticos:
+
+\begin{itemize}
+    \item A extensão não é distribuída através de repositórios oficiais, exigindo integração e instalação manual
+    \item A instalação requer conhecimentos técnicos de administração de banco de dados
+    \item Problemas de compatibilidade entre versões do PostgreSQL e PostGIS.
+    \item Ausência de suporte oficial para resolução de problemas
+\end{itemize}
+
+Em ambientes acadêmicos heterogêneos, onde diferentes configurações de sistemas operacionais e versões de software coexistem, esses desafios de instalação resultam frequentemente em frustração e abandono da ferramenta pelo público-alvo não técnico.
+
+\subsection{Barreiras de Adoção}
+
+As dificuldades técnicas criam barreiras significativas para o público-alvo primário do OMT-G Designer. Os usuários de domínio, como cartógrafos e geógrafos, geralmente não possuem competências em desenvolvimento de software, o que dificulta o diagnóstico e resolução de problemas de instalação. Esta limitação é particularmente problemática em instituições educacionais, onde laboratórios com configurações restritivas e heterogêneas enfrentam desafios consideráveis para disponibilizar a ferramenta aos alunos. Além disso, em projetos de pesquisa, a complexidade de configuração adiciona uma camada de fricção que pode inviabilizar o uso da ferramenta em contextos com prazos apertados e recursos limitados.
+
+\subsection{Relevância Científica e Educacional}
+
+A modernização do OMT-G Designer apresenta relevância em múltiplas dimensões, abrangendo aspectos científicos, práticos e educacionais.
+
+\paragraph{Científica} Do ponto de vista científico, o trabalho permite investigar empiricamente questões importantes sobre implementação de bancos de dados geográficos. Entre estas questões, destaca-se a viabilidade de substituir extensões personalizadas por recursos nativos de SGBDs, investigando os compromissos entre expressividade de tipos de dados e complexidade de implementação. Além disso, possibilita a comparação de desempenho entre diferentes abordagens de validação de restrições e a avaliação das capacidades espaciais de diferentes SGBDs para suporte adequado ao modelo OMT-G.
+
+\paragraph{Prática} A modernização traz benefícios práticos diretos, começando pela significativa simplificação da instalação e configuração da ferramenta. A eliminação de dependências problemáticas, particularmente a AST-PostGIS, remove obstáculos que historicamente limitaram a adoção. Ao mesmo tempo, a modernização promove melhoria substancial da manutenibilidade do código, facilita contribuições futuras de desenvolvedores e permite ampliar o ecossistema de SGBDs suportados, aumentando a flexibilidade e aplicabilidade da ferramenta.
+
+\paragraph{Educacional} O projeto fornece valiosas contribuições educacionais, servindo como estudo de caso real de modernização de software legado que pode ser explorado em contextos acadêmicos. Gera material didático sobre modelagem de bancos de dados geográficos, oferece exemplos práticos de implementação de restrições de integridade espacial e possibilita comparações concretas entre diferentes SGBDs espaciais, enriquecendo o repertório de recursos disponíveis para ensino e aprendizagem.
+
+\subsection{Oportunidade de Melhoria}
+
+A modernização não se limita à simples transposição do código existente para uma nova plataforma, mas representa uma oportunidade abrangente de repensar e aprimorar diversos aspectos do sistema. Torna-se possível redesenhar a arquitetura com base em princípios modernos de engenharia de software, incorporando desde o início conceitos de modularidade, separação de responsabilidades e baixo acoplamento. A introdução de testes automatizados, ausentes no sistema original, estabelece uma rede de segurança que garante qualidade e facilita evolução futura sem o receio de introduzir regressões. A modernização também oferece a chance de melhorar significativamente a experiência do usuário com o software, tornando a interface mais intuitiva e o fluxo de trabalho mais eficiente. Igualmente importante é a possibilidade de documentar adequadamente o sistema tanto para usuários finais quanto para desenvolvedores, reduzindo a curva de aprendizado e facilitando contribuições externas. Por fim, o processo estabelece as bases para um desenvolvimento sustentável que permita evolução contínua da ferramenta ao longo do tempo.
+
+A escolha de Python como plataforma de desenvolvimento é particularmente apropriada, considerando sua crescente adoção em contextos científicos e de análise de dados \cite{millman2011python}, bem como o rico ecossistema de bibliotecas para manipulação de dados geoespaciais.
+
+\subsection{Impacto Esperado}
+
+A modernização bem-sucedida do OMT-G Designer pode resultar em impactos significativos em múltiplas frentes. A redução de barreiras técnicas deve facilitar consideravelmente o uso da ferramenta pelo público-alvo, promovendo maior adoção por cartógrafos, geógrafos e outros profissionais de domínio geográfico. No âmbito acadêmico, espera-se que a ferramenta modernizada facilite pesquisas que utilizam modelagem OMT-G, removendo obstáculos que atualmente impedem ou dificultam seu uso em projetos científicos. A base tecnológica moderna estabelece as condições para sustentabilidade de longo prazo, permitindo que a ferramenta evolua continuamente em resposta a novas necessidades e tecnologias emergentes. Adicionalmente, uma ferramenta mais acessível e fácil de usar tende a aumentar a visibilidade do próprio modelo OMT-G, potencialmente expandindo sua adoção em novos contextos e aplicações. Por fim, as lições aprendidas durante o processo de modernização constituem conhecimento transferível que pode ser aplicado a outros projetos enfrentando desafios similares de obsolescência tecnológica.
+
+Em síntese, a modernização do OMT-G Designer é justificada tanto por necessidades práticas imediatas quanto por seu potencial de contribuição científica e educacional de longo prazo.

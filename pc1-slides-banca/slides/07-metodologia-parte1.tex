@@ -1,0 +1,25 @@
+\section{Metodologia}
+
+\begin{frame}{Metodologia -- Parte 1}
+
+\textbf{1. Levantamento e Análise}
+\begin{itemize}
+    \item Engenharia reversa do OMT-G Designer original (Java)
+    \item Análise da extensão AST-PostGIS e suas funcionalidades
+    \item Estudo de recursos nativos do PostGIS para substituição
+    \item Levantamento de requisitos funcionais e não-funcionais
+\end{itemize}
+
+\vspace{1em}
+
+\textbf{2. Projeto da Arquitetura}
+\begin{itemize}
+    \item Design de arquitetura em Python (baixo acoplamento, alta coesão)
+    \item Padrão de projeto: Strategy para suporte a múltiplos SGBDs
+    \item Separação: interface web, lógica de negócio, geradores SQL
+    \item Definição de interfaces e contratos entre módulos
+\end{itemize}
+
+\nocite{feathers2004working,gamma1994design}
+\end{frame}
+

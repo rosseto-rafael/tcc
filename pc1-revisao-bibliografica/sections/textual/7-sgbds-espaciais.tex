@@ -1,0 +1,147 @@
+\newpage
+\section{Sistemas Gerenciadores de Bancos de Dados Espaciais}
+
+Os Sistemas Gerenciadores de Bancos de Dados Espaciais (SGBDs espaciais) são extensões de SGBDs convencionais que fornecem suporte nativo para armazenamento, indexação e consulta de dados geográficos. Esta seção apresenta os principais SGBDs espaciais disponíveis no mercado e suas características relevantes para este trabalho.
+
+\subsection{Comparação entre SGBDs Espaciais}
+
+A Tabela \ref{tab:comparacao-sgbds} apresenta uma comparação entre os principais SGBDs espaciais em relação ao suporte para dados geográficos, considerando aspectos relevantes para implementação de modelos OMT-G.
+
+\begin{table}[h!]
+\centering
+\caption{Comparação de SGBDs Espaciais em Relação ao Suporte para Dados Geográficos}
+\label{tab:comparacao-sgbds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Característica} & \textbf{PostgreSQL/PostGIS} & \textbf{Oracle Spatial} & \textbf{MySQL Spatial} \\ \hline
+\textbf{Licença} & Open Source (PostgreSQL License) & Proprietária (comercial) & Open Source (GPL) / Comercial \\ \hline
+\textbf{Conformidade OGC} & Completa (Simple Features) & Completa & Parcial (a partir v8.0) \\ \hline
+\textbf{Tipos Espaciais} & geometry, geography, raster & SDO\_GEOMETRY, SDO\_GEORASTER & POINT, LINESTRING, POLYGON, MULTI*, GEOMETRYCOLLECTION \\ \hline
+\textbf{Sistemas de Referência} & Suporte completo (SRID) & Suporte completo & Suporte completo (a partir v8.0) \\ \hline
+\textbf{Índices Espaciais} & GiST, SP-GiST, BRIN & R-tree & R-tree (InnoDB) \\ \hline
+\textbf{Funções Topológicas} & Extenso (ST\_*) & Extenso (SDO\_*) & Básico (ST\_*) \\ \hline
+\textbf{Suporte Raster} & Sim (PostGIS Raster) & Sim (GeoRaster) & Não \\ \hline
+\textbf{Análise de Redes} & Extensão pgRouting & Nativo (Network Data Model) & Limitado \\ \hline
+\textbf{Topologia} & Módulo PostGIS Topology & Nativo (SDO\_TOPO) & Não \\ \hline
+\textbf{Restrições Espaciais} & CHECK, Triggers & Triggers, Regras de Validação & CHECK, Triggers \\ \hline
+\textbf{Performance} & Muito boa & Excelente & Boa (limitada) \\ \hline
+\textbf{Documentação} & Excelente & Boa & Boa \\ \hline
+\textbf{Comunidade} & Muito ativa & Moderada & Ativa \\ \hline
+\textbf{Custo} & Gratuito & Alto & Gratuito (Community) \\ \hline
+\textbf{Adequação OMT-G} & Excelente & Muito boa & Moderada \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+A comparação evidencia que PostgreSQL/PostGIS oferece o melhor equilíbrio entre funcionalidades espaciais, conformidade com padrões, custo e suporte comunitário, sendo a escolha mais adequada para implementação de modelos OMT-G em ambientes acadêmicos e muitas aplicações corporativas. Oracle Spatial apresenta funcionalidades robustas e desempenho excepcional, mas seu alto custo de licenciamento limita sua aplicabilidade. MySQL Spatial, embora tenha evoluído nas versões recentes, ainda apresenta limitações significativas em funcionalidades avançadas de topologia e análise espacial.
+
+\subsection{PostgreSQL e PostGIS}
+
+O PostgreSQL é um SGBD objeto-relacional de código aberto amplamente utilizado em aplicações corporativas e acadêmicas \cite{postgresdocs}. Sua arquitetura extensível permite a adição de novos tipos de dados, funções e índices através de extensões, característica fundamental para suporte espacial.
+
+\subsubsection{Arquitetura e Funcionalidades}
+
+O PostGIS é uma extensão espacial para PostgreSQL que implementa os padrões OGC Simple Features e ISO 19107 \cite{postgisdocs}. Desenvolvido como projeto de código aberto desde 2001, o PostGIS transformou o PostgreSQL em um dos SGBDs espaciais mais populares e completos disponíveis atualmente \cite{ramsey2007postgis}.
+
+As principais funcionalidades do PostGIS incluem:
+
+\begin{itemize}
+    \item \textbf{Tipos de Dados Espaciais}: O tipo \texttt{geometry} suporta representação de pontos, linhas, polígonos e suas versões multi-parte em 2D, 3D e com suporte a medidas (coordenadas M e ZM). O tipo \texttt{geography} permite cálculos em coordenadas geodésicas (latitude/longitude) com precisão em elipsóides.
+    
+    \item \textbf{Funções Espaciais}: O PostGIS fornece centenas de funções para análise espacial, incluindo:
+    \begin{itemize}
+        \item Funções de relacionamento topológico (ST\_Intersects, ST\_Contains, ST\_Within, ST\_Touches, etc.)
+        \item Funções métricas (ST\_Distance, ST\_Area, ST\_Length, ST\_Perimeter)
+        \item Funções de processamento geométrico (ST\_Buffer, ST\_Union, ST\_Intersection, ST\_Difference)
+        \item Funções de validação (ST\_IsValid, ST\_IsSimple, ST\_IsEmpty)
+        \item Funções de transformação de coordenadas (ST\_Transform)
+    \end{itemize}
+    
+    \item \textbf{Índices Espaciais}: Suporte a índices GiST (\textit{Generalized Search Tree}), SP-GiST (\textit{Space-Partitioned GiST}) e BRIN (\textit{Block Range Index}) para otimização de consultas espaciais.
+    
+    \item \textbf{Análise Raster}: Suporte para dados raster (imagens georeferenciadas) através do tipo \texttt{raster} e funções de análise de cobertura.
+    
+    \item \textbf{Topologia}: Módulo de topologia para garantir consistência topológica entre geometrias compartilhadas.
+    
+    \item \textbf{Suporte 3D}: Funções avançadas para análise de geometrias tridimensionais.
+\end{itemize}
+
+% PLACEHOLDER PARA FIGURA: Arquitetura do PostGIS
+% \begin{figure}[H]
+%     \centering
+%     \caption{Arquitetura do PostGIS e suas principais componentes}
+%     \includegraphics[width=0.85\linewidth]{images/arquitetura-postgis.png}\\
+%     \fonteimagem{Fonte: adaptado de \textcite{obe2021postgis}}
+%     \label{fig:arquitetura-postgis}
+% \end{figure}
+
+\subsubsection{Vantagens e Limitações}
+
+\textcite{obe2021postgis} destacam as principais vantagens do PostgreSQL/PostGIS: código aberto e gratuito com comunidade ativa, conformidade com padrões OGC e ISO, extenso conjunto de funções espaciais, excelente desempenho e escalabilidade, integração com ferramentas GIS populares (QGIS, ArcGIS, etc.), e documentação abrangente com recursos educacionais.
+
+Entre as limitações, destacam-se a complexidade na implementação de algumas restrições topológicas complexas, a necessidade de conhecimento de SQL e funções espaciais para configuração avançada, e o fato de que triggers podem impactar desempenho em operações em lote.
+
+\subsection{Oracle Spatial and Graph}
+
+Oracle Spatial and Graph é a extensão espacial do Oracle Database, disponível em versões corporativas do SGBD \cite{oraclespatial}. É uma das soluções espaciais mais antigas e maduras do mercado, com suporte robusto para dados espaciais e análise geográfica.
+
+\subsubsection{Características Principais}
+
+O Oracle Spatial oferece funcionalidades comparáveis ao PostGIS, com algumas características distintivas:
+
+\begin{itemize}
+    \item \textbf{Tipo SDO\_GEOMETRY}: Tipo de dados espacial nativo que suporta geometrias 2D, 3D e com coordenadas de medida. O tipo utiliza uma representação interna otimizada.
+    
+    \item \textbf{Modelo de Metadados}: Sistema de metadados espaciais que registra informações sobre tabelas espaciais, sistemas de coordenadas e tolerâncias.
+    
+    \item \textbf{Índices Espaciais R-tree}: Implementação eficiente de índices R-tree para consultas espaciais.
+    
+    \item \textbf{Operadores Espaciais}: Operadores SQL especializados (SDO\_RELATE, SDO\_WITHIN\_DISTANCE, etc.) otimizados para consultas espaciais.
+    
+    \item \textbf{Análise de Redes}: Funcionalidades avançadas para análise de redes (menor caminho, áreas de serviço, etc.).
+    
+    \item \textbf{GeoRaster}: Suporte nativo para dados raster com funções de análise.
+\end{itemize}
+
+% PLACEHOLDER PARA FIGURA: Comparação de tipos de dados entre SGBDs
+% \begin{figure}[H]
+%     \centering
+%     \caption{Comparação entre tipos de dados espaciais em diferentes SGBDs}
+%     \includegraphics[width=0.9\linewidth]{images/comparacao-tipos-espaciais.png}\\
+%     \fonteimagem{Fonte: autor}
+%     \label{fig:comparacao-tipos-espaciais}
+% \end{figure}
+
+\subsubsection{Vantagens e Limitações}
+
+Segundo \textcite{kothuri2007pro}, as principais vantagens do Oracle Spatial incluem desempenho robusto em grandes volumes de dados, suporte empresarial oficial da Oracle, integração com ecossistema Oracle (BI, Data Mining, etc.), funcionalidades avançadas de análise de redes, e otimizações específicas para consultas complexas.
+
+As limitações principais são o custo elevado de licenciamento, menor flexibilidade comparado a soluções open source, comunidade menor que PostgreSQL/PostGIS, e documentação e recursos de aprendizado menos acessíveis.
+
+\subsection{MySQL Spatial}
+
+O MySQL, um dos SGBDs relacionais mais populares, oferece suporte espacial através de tipos de dados e funções geométricas \cite{mysqldocs}. O suporte espacial do MySQL evoluiu significativamente nas versões recentes (8.0+), incorporando funcionalidades compatíveis com o padrão OGC.
+
+\subsubsection{Funcionalidades Espaciais}
+
+O MySQL 8.0 oferece:
+
+\begin{itemize}
+    \item \textbf{Tipos de Dados}: Tipos POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON e GEOMETRYCOLLECTION, com suporte a sistemas de referência espacial.
+    
+    \item \textbf{Funções Espaciais}: Implementação das funções principais do padrão OGC, incluindo ST\_Contains, ST\_Intersects, ST\_Distance, ST\_Buffer, etc.
+    
+    \item \textbf{Índices Espaciais}: Índices R-tree para otimização de consultas espaciais (apenas em tabelas InnoDB a partir da versão 5.7).
+    
+    \item \textbf{GeoJSON}: Funções para importação e exportação de geometrias no formato GeoJSON.
+    
+    \item \textbf{Sistemas de Referência}: Suporte a múltiplos sistemas de referência espacial (SRS) com transformação de coordenadas.
+\end{itemize}
+
+\subsubsection{Limitações e Adequação}
+
+Apesar dos avanços recentes, o MySQL Spatial apresenta limitações comparado ao PostGIS e Oracle Spatial: conjunto menor de funções espaciais avançadas, funcionalidades de topologia limitadas, ausência de suporte nativo para dados raster, documentação menos abrangente para casos de uso complexos, e performance inferior em consultas espaciais complexas.
+
+No contexto do OMT-G Designer, o MySQL pode ser adequado para um subconjunto de modelos OMT-G que não requeiram funcionalidades avançadas de topologia ou análise espacial complexa. Modelos baseados em geo-objetos simples (pontos, linhas, polígonos) com relacionamentos espaciais básicos podem ser mapeados para MySQL com razoável fidelidade.
+

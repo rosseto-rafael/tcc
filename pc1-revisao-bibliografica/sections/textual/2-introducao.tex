@@ -1,0 +1,26 @@
+\newpage
+\setstretch{1.5}
+\section{Introdução}
+
+O avanço das tecnologias de sensoriamento remoto, sistemas de posicionamento global (GPS) e sistemas de informação geográfica (SIG) nas últimas décadas gerou um volume crescente de dados com componente espacial, provenientes de fontes como satélites, dispositivos móveis e sensores urbanos. A necessidade de armazenar, consultar e analisar eficientemente essas informações geográficas evidenciou as limitações dos bancos de dados convencionais, que não foram projetados para lidar com coordenadas, formas geométricas ou relações espaciais complexas. Esse cenário motivou o surgimento dos bancos de dados espaciais, projetados para integrar o gerenciamento de dados geográficos às funcionalidades tradicionais de um sistema de gerenciamento de banco de dados (SGBD).
+
+A crescente demanda por aplicações que manipulam informações geográficas impulsionou o desenvolvimento de tecnologias especializadas em bancos de dados espaciais. Diferentemente de bancos de dados convencionais, que lidam predominantemente com dados alfanuméricos, os Sistemas Gerenciadores de Bancos de Dados Espaciais (SGBDs espaciais) precisam armazenar, consultar e manipular objetos geométricos complexos, como pontos, linhas e polígonos, além de suas relações topológicas \cite{rigaux2002spatial,shekhar2003spatial}.
+
+O processo de desenvolvimento de aplicações geográficas exige uma etapa de modelagem conceitual que permita representar adequadamente tanto os dados espaciais quanto suas relações e restrições de integridade. Neste contexto, o modelo OMT-G (\textit{Object Modeling Technique for Geographic applications}) surgiu como uma extensão do paradigma de modelagem orientada a objetos especificamente projetada para aplicações geográficas \cite{borges2001omtg}. O OMT-G introduz primitivas de modelagem que capturam características essenciais de dados geográficos, como geometria, topologia e relacionamentos espaciais.
+
+Para facilitar a adoção do OMT-G, foi desenvolvida a ferramenta OMT-G Designer, uma aplicação web que permite aos usuários criar modelos conceituais geográficos de forma visual e gerar automaticamente esquemas físicos para diferentes SGBDs, incluindo PostgreSQL com PostGIS e Oracle Spatial \cite{lizardo2014omtgdesigner}. A ferramenta incorpora mecanismos de verificação de consistência e validação de restrições de integridade espacial, essenciais para garantir a qualidade dos dados geográficos.
+
+Contudo, o OMT-G Designer enfrenta desafios significativos relacionados à sua arquitetura tecnológica. Desenvolvido em versões descontinuadas da linguagem Java e dependente de uma extensão não oficial do PostGIS (AST-PostGIS) \cite{lizardo2017astpostgis} para implementar tipos de dados avançados e restrições de integridade, a ferramenta apresenta barreiras de instalação e manutenção que dificultam sua adoção, especialmente por usuários não técnicos, como cartógrafos e geógrafos.
+
+A modernização de sistemas legados é um tema amplamente estudado na engenharia de software \cite{feathers2004working,bennett2000software}. A evolução tecnológica constante torna necessário atualizar sistemas existentes para que continuem sendo mantidos, evoluídos e integrados com novas tecnologias. No caso do OMT-G Designer, a modernização envolve não apenas a migração para tecnologias atuais, mas também a eliminação de dependências problemáticas e a exploração de alternativas nativas dos SGBDs espaciais para implementar as funcionalidades de integridade espacial.
+
+Este trabalho apresenta uma revisão bibliográfica abrangente sobre os principais tópicos relacionados à modernização do OMT-G Designer, incluindo: modelagem de bancos de dados geográficos, o modelo OMT-G e suas características, restrições de integridade espacial, SGBDs espaciais disponíveis no mercado (PostgreSQL/PostGIS, Oracle Spatial e MySQL), e práticas de modernização de software. A revisão visa fundamentar teoricamente o processo de reengenharia da ferramenta, fornecendo subsídios para decisões arquiteturais e de implementação.
+
+% PLACEHOLDER PARA FIGURA: Arquitetura atual do OMT-G Designer
+% \begin{figure}[H]
+%     \centering
+%     \caption{Arquitetura do OMT-G Designer e seus componentes principais}
+%     \includegraphics[width=0.8\linewidth]{images/arquitetura-omtg-designer.png}\\
+%     \fonteimagem{Fonte: adaptado de \textcite{lizardo2014omtgdesigner}}
+%     \label{fig:arquitetura-omtg-designer}
+% \end{figure}

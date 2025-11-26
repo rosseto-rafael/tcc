@@ -1,0 +1,35 @@
+\begin{frame}
+\frametitle{Sumário}
+\tableofcontents
+\end{frame}
+
+\section{Formulação do Problema}
+
+\begin{frame}{Formulação do Problema}
+O \textbf{OMT-G Designer} é uma ferramenta web para modelagem e criação de bancos de dados geográficos baseada no modelo conceitual OMT-G, com suporte a Oracle Spatial e PostgreSQL/PostGIS. 
+
+\vspace{0.5em}
+
+A aplicação apresenta problemas significativos: dependência da extensão não oficial AST-PostGIS de instalação complexa, código legado em uma versão obsoleta do Java e ausência de manutenção ativa.
+
+\vspace{0.5em}
+
+Seu público-alvo — cartógrafos e geógrafos — enfrenta barreiras como dificuldades de instalação em ambientes acadêmicos diversos, falta de proficiência técnica e experiência de uso limitada, reduzindo o potencial de difusão acadêmica do software.
+
+\nocite{lizardo2014omtgdesigner,lizardo2017astpostgis}
+\end{frame}
+    
+
+\begin{frame}{Formulação do Problema}
+\textbf{Questão central:}
+\vspace{0.5em}
+
+Como modernizar o OMT-G Designer, eliminando a dependência da AST-PostGIS e migrando para uma base tecnológica atual, preservando ou aprimorando as funcionalidades de verificação de integridade espacial?
+
+\vspace{1em}
+\textbf{Hipótese:}
+\vspace{0.5em}
+
+É possível substituir os tipos avançados da AST-PostGIS por combinações de tipos nativos do PostGIS (geometry com subtipos), restrições CHECK, índices espaciais e \textit{triggers} com funções topológicas (ST\_Relate, ST\_IsSimple, ST\_Contains).
+\end{frame}
+

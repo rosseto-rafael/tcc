@@ -1,0 +1,49 @@
+\newpage
+\section{Considerações Finais}
+
+Esta revisão bibliográfica apresentou uma análise abrangente dos tópicos fundamentais relacionados à modernização do OMT-G Designer, abrangendo modelagem de bancos de dados geográficos, o modelo OMT-G, restrições de integridade espacial, SGBDs espaciais e práticas de modernização de software.
+
+\subsection{Síntese dos Principais Achados}
+
+A revisão demonstrou que bancos de dados geográficos apresentam características distintivas -- geometrias complexas, relacionamentos topológicos, objetos discretos versus campos contínuos -- que justificam modelos conceituais especializados. O modelo OMT-G se destaca como solução madura que equilibra expressividade com usabilidade, oferecendo primitivas específicas para fenômenos geográficos com fundamentação teórica sólida baseada no modelo de 9-interseções.
+
+Um achado significativo é que SGBDs espaciais modernos, particularmente PostgreSQL/PostGIS, fornecem recursos nativos suficientes para implementar restrições de integridade espacial (geométricas, topológicas e métricas) através de tipos especializados, CHECK constraints, triggers e índices espaciais. Esta constatação viabiliza a eliminação da dependência da extensão AST-PostGIS no OMT-G Designer.
+
+A análise comparativa revelou que PostgreSQL/PostGIS é a opção mais adequada para suporte ao OMT-G devido à implementação completa dos padrões OGC, extenso conjunto de funções espaciais ($>$400), custo zero e comunidade ativa. Quanto à modernização de software, a literatura reforça que abordagens incrementais com testes automatizados são mais seguras que reescritas completas, e Python oferece plataforma apropriada com ecossistema rico.
+
+\subsection{Respostas às Questões de Pesquisa}
+
+Retomando as questões formuladas na seção de objetivos:
+
+\begin{enumerate}
+    \item \textbf{Características distintivas de bancos de dados geográficos}: Geometria, topologia, relacionamentos espaciais, e dualidade objeto-campo requerem modelos conceituais especializados.
+    
+    \item \textbf{Posicionamento do OMT-G}: Modelo equilibra expressividade e usabilidade, com suporte explícito a fenômenos geográficos e fundamentação teórica sólida.
+    
+    \item \textbf{Restrições espaciais relevantes}: Restrições geométricas (validade), topológicas (relacionamentos) e métricas (distâncias, áreas) são essenciais; implementáveis via CHECK constraints, triggers e funções espaciais.
+    
+    \item \textbf{Comparação de SGBDs}: PostgreSQL/PostGIS é mais adequado para OMT-G devido a funcionalidades completas, custo zero e comunidade ativa.
+    
+    \item \textbf{Viabilidade de substituir AST-PostGIS}: Sim, recursos nativos do PostGIS (tipos geometry especializados, CHECK constraints, triggers, índices espaciais) podem replicar funcionalidades essenciais. Trade-offs incluem necessidade de código SQL mais elaborado versus eliminação de dependência externa.
+    
+    \item \textbf{Estratégias de modernização apropriadas}: Reengenharia incremental com engenharia reversa, redesign arquitetural, testes automatizados e migração para Python.
+    
+    \item \textbf{Lições de código legado}: Estabelecer rede de segurança com testes, modernizar incrementalmente, focar em áreas de maior valor, documentar decisões de design.
+\end{enumerate}
+
+\subsection{Contribuições e Limitações}
+
+Este trabalho oferece síntese organizada de conhecimento disperso sobre OMT-G, SGBDs espaciais e modernização de software, avaliando SGBDs sob a perspectiva específica do modelo OMT-G. Estabelece fundamentação teórica que sustenta decisões arquiteturais na modernização do OMT-G Designer e demonstra viabilidade de substituir a extensão AST-PostGIS por recursos nativos do PostGIS.
+
+Como limitações, reconhece-se a ausência de validação empírica das alternativas propostas, que será objeto da fase de implementação; o foco específico no OMT-G Designer, que limita generalização para outros contextos; e a dependência de resultados reportados na literatura, sem experimentos diretos.
+
+\subsection{Direções Futuras}
+
+As próximas fases do TCC incluirão: (1) implementação de protótipo funcional em Python com geradores SQL para PostgreSQL/PostGIS usando recursos nativos e suite de testes automatizados; (2) experimentação com avaliação comparativa de desempenho e corretude entre soluções com e sem AST-PostGIS; (3) possíveis extensões como suporte a outros SGBDs (Oracle, MySQL), geração de código para ORMs (SQLAlchemy/GeoAlchemy2), e integração com ferramentas GIS (QGIS, ArcGIS); e (4) investigação de tópicos como formalização matemática do mapeamento OMT-G para SQL, otimização de validações em grandes volumes de dados, e técnicas de visualização de restrições de integridade espacial.
+
+\subsection{Conclusão}
+
+A revisão bibliográfica demonstrou que a modernização do OMT-G Designer é viável e oportuna. A convergência de fatores favoráveis -- maturidade dos SGBDs espaciais, evolução de Python e práticas consolidadas de modernização -- cria condições ideais para o projeto. O modelo OMT-G permanece relevante após duas décadas, e a eliminação da dependência da AST-PostGIS é estratégia viável que simplifica adoção sem sacrificar funcionalidades essenciais.
+
+A fundamentação teórica estabelecida fornece base sólida para as fases subsequentes do trabalho -- implementação, experimentação e análise --, que permitirão validar empiricamente as alternativas identificadas, contribuindo para o avanço do conhecimento científico e disponibilização de ferramenta útil à comunidade de usuários do OMT-G.
+

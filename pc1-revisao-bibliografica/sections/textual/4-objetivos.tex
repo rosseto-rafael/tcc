@@ -1,0 +1,86 @@
+\newpage
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+
+Modernizar a ferramenta OMT-G Designer através da migração tecnológica de Java para Python, eliminando dependências problemáticas e simplificando sua instalação e uso, preservando as funcionalidades essenciais de modelagem conceitual de bancos de dados geográficos e geração de esquemas físicos para SGBDs espaciais.
+
+\subsection{Objetivos Específicos}
+
+Os objetivos específicos deste projeto de modernização são:
+
+\begin{enumerate}
+    \item \textbf{Realizar engenharia reversa do OMT-G Designer existente}, analisando sua arquitetura, funcionalidades essenciais e lógica de negócio, para extrair requisitos funcionais e não-funcionais que devem ser preservados na versão modernizada.
+    
+    \item \textbf{Projetar e implementar arquitetura modular em Python}, aplicando princípios modernos de engenharia de software (baixo acoplamento, alta coesão, separação de responsabilidades) para facilitar manutenção e evolução futura da ferramenta.
+    
+    \item \textbf{Desenvolver geradores de SQL espacial para PostgreSQL/PostGIS}, utilizando exclusivamente recursos nativos do SGBD (tipos geometry especializados, CHECK constraints, triggers, funções topológicas), eliminando a dependência da extensão AST-PostGIS.
+    
+    \item \textbf{Implementar suporte adicional para Oracle Spatial e MySQL}, expandindo as opções de SGBDs-alvo e aumentando a aplicabilidade da ferramenta em diferentes contextos corporativos e acadêmicos.
+    
+    \item \textbf{Avaliar a solução desenvolvida}, comparando funcionalidades, desempenho, facilidade de instalação e qualidade de código entre as versões original e modernizada do OMT-G Designer.
+\end{enumerate}
+
+\subsection{Questões de Pesquisa}
+
+Para guiar o desenvolvimento do projeto, foram formuladas as seguintes questões de pesquisa:
+
+\begin{enumerate}
+    \item Como preservar as funcionalidades essenciais do OMT-G Designer original durante o processo de migração tecnológica de Java para Python?
+    
+    \item É viável substituir completamente a funcionalidade da extensão AST-PostGIS utilizando apenas recursos nativos do PostGIS? Quais são os trade-offs em termos de complexidade de implementação, desempenho e expressividade?
+    
+    \item Como implementar efetivamente restrições de integridade espacial específicas do modelo OMT-G (particionamento, cobertura total, exclusão mútua) utilizando CHECK constraints, triggers e funções nativas dos SGBDs?
+    
+    \item Qual arquitetura de software é mais adequada para permitir extensibilidade e suporte a múltiplos SGBDs espaciais (PostgreSQL/PostGIS, Oracle Spatial, MySQL) com mínimo acoplamento e máxima reutilização de código?
+    
+    \item Como garantir conformidade funcional entre o sistema original e o sistema modernizado através de estratégias eficazes de teste automatizado?
+    
+    \item Quais métricas são mais relevantes para avaliar o sucesso da modernização em termos de facilidade de instalação, qualidade de código, desempenho e experiência do usuário?
+    
+    \item Como documentar adequadamente o sistema modernizado para facilitar sua adoção por usuários finais (cartógrafos, geógrafos) e contribuições futuras de desenvolvedores?
+\end{enumerate}
+
+\subsection{Escopo e Delimitações}
+
+Este projeto concentra-se na modernização da ferramenta OMT-G Designer, envolvendo análise, redesign e implementação. O escopo é definido como:
+
+\paragraph{Dentro do Escopo}
+\begin{itemize}
+    \item Migração tecnológica de Java para Python mantendo funcionalidades essenciais
+    \item Geração de esquemas SQL espaciais para PostgreSQL/PostGIS, Oracle Spatial e MySQL
+    \item Implementação de restrições de integridade espacial usando recursos nativos dos SGBDs
+    \item Validação de modelos OMT-G (consistência, conformidade com especificações)
+    \item Adaptação da interface web existente para a nova arquitetura
+    \item Desenvolvimento de testes automatizados (unitários, integração, aceitação)
+    \item Avaliação comparativa entre versões original e modernizada
+\end{itemize}
+
+\paragraph{Fora do Escopo}
+\begin{itemize}
+    \item Modificação ou extensão do modelo conceitual OMT-G
+    \item Suporte a SGBDs espaciais além de PostgreSQL/PostGIS, Oracle Spatial e MySQL
+    \item Desenvolvimento de aplicações cliente (desktop ou mobile) além da interface web
+    \item Integração direta com ferramentas GIS externas (QGIS, ArcGIS)
+    \item Otimização avançada de desempenho para grandes volumes de dados (além de validação básica)
+\end{itemize}
+
+\subsection{Resultados Esperados}
+
+Ao final deste projeto de modernização, espera-se ter produzido:
+
+\begin{itemize}
+    \item \textbf{Sistema OMT-G Designer Modernizado}: Ferramenta web funcional implementada em Python, com arquitetura modular e bem documentada, capaz de criar modelos conceituais OMT-G e gerar esquemas SQL para múltiplos SGBDs espaciais.
+    
+    \item \textbf{Eliminação de Dependências Problemáticas}: Solução que utiliza apenas recursos nativos do PostGIS, Oracle Spatial e MySQL, eliminando a necessidade da extensão AST-PostGIS e simplificando significativamente a instalação.
+    
+    \item \textbf{Suite de Testes Automatizados}: Conjunto abrangente de testes (unitários, integração, aceitação) que garantem conformidade funcional com o sistema original e servem como rede de segurança para evolução futura.
+    
+    \item \textbf{Documentação Completa}: Documentação técnica para desenvolvedores (arquitetura, APIs, decisões de design) e documentação de usuário (guias de instalação, uso e exemplos), facilitando adoção e contribuições.
+    
+    \item \textbf{Avaliação Comparativa}: Análise detalhada comparando versão original e modernizada em termos de funcionalidades, facilidade de instalação, qualidade de código, desempenho e experiência do usuário.
+    
+    \item \textbf{Contribuição para Comunidade OMT-G}: Ferramenta acessível que amplia a adoção do modelo OMT-G em contextos acadêmicos e práticos, reduzindo barreiras técnicas de entrada.
+    
+    \item \textbf{Conhecimento sobre Modernização de Ferramentas Acadêmicas}: Lições aprendidas aplicáveis a outros projetos de modernização de software legado em ambientes de pesquisa.
+\end{itemize}
